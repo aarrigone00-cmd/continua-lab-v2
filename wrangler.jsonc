@@ -1,0 +1,27 @@
+// Cloudflare Workers (static assets only) for CONTINUA LAB v2.
+// Owner: Marco (devops-engineer). Setup steps for the user: docs/design/m0-setup-guide.md
+//
+// What this does:
+// - Serves the Vite build output (./dist) as static files. There is no Worker
+//   script ("main" is not set), so every request is a free static-asset request.
+// - SPA mode: any path that is not a file (e.g. /studio/123) returns index.html
+//   with status 200, so the React router can handle it.
+// - workers_dev: production lives at https://continua-lab-v2.<subdomain>.workers.dev
+// - preview_urls: needed for one preview link per branch
+//   (https://<branch>-continua-lab-v2.<subdomain>.workers.dev). Preview links are
+//   public URLs; the app's data is still protected by Supabase sign-in + RLS.
+//
+// Keys checked against Wrangler 4.170.0's bundled config-schema.json and
+// https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/
+// Nothing secret belongs in this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "continua-lab-v2",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

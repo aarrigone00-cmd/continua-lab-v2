@@ -1,0 +1,50 @@
+/*
+ * CONTINUA LAB v2 — DESIGN TOKENS (the ONE place for the app's look)
+ * ------------------------------------------------------------------
+ * PLACEHOLDER VALUES. These are neutral, dark, editorial stand-ins so the
+ * skeleton is readable. Ettore's locked look (Creative round) REPLACES every
+ * value below; do not tune them by eye in code (v1 lesson: "look iterated in
+ * code"). Components must use these tokens only — never hard-coded colours.
+ *
+ * Tailwind v4 reads the @theme block: `--color-surface` becomes `bg-surface`,
+ * `text-surface`, etc. Tailwind's default palette is switched off
+ * (`--color-*: initial`) so stray classes like `bg-red-500` do not exist.
+ *
+ * Post artwork (src/render) uses its own fixed palette, not these tokens.
+ */
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+
+  /* Surfaces (placeholder) */
+  --color-canvas: #0e0e0e;
+  --color-surface: #161616;
+  --color-surface-raised: #1e1e1e;
+  --color-rule: #2a2a2a;
+  --color-rule-strong: #4a4a4a;
+
+  /* Text (placeholder) */
+  --color-ink: #ededed;
+  --color-ink-muted: #9a9a9a;
+  --color-ink-inverse: #0e0e0e;
+
+  /* Accent and states (placeholder) */
+  --color-accent: #d9d9d9;
+  --color-focus: #ffffff;
+  --color-danger: #e5a3a3;
+  --color-warning: #e5d3a3;
+  --color-success: #a9d3b0;
+
+  /* Type (placeholder: system stacks, no web fonts loaded yet) */
+  --font-display: ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Tracking for small editorial labels (placeholder) */
+  --tracking-label: 0.14em;
+
+  /* Motion (placeholder; Gae's specs replace these) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 160ms;
+}

@@ -1,0 +1,20 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.vite
+
+# Local env files: never commit real keys
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Playwright
+test-results
+playwright-report
