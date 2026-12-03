@@ -1,0 +1,56 @@
+# Checks: lint, typecheck, unit tests, production build.
+# Runs on every pull request, and is called by preview.yml (every branch push),
+# deploy-web.yml and deploy-supabase.yml (pushes to main) before anything deploys.
+# Needs no secrets. Owner: Marco (devops-engineer).
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        env:
+          # Public values only (URL + publishable key). Set as repository
+          # variables; if unset, the build uses committed .env files, if any.
+          SUPABASE_URL_VAR: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_KEY_VAR: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL_VAR" ]; then export VITE_SUPABASE_URL="$SUPABASE_URL_VAR"; fi
+          if [ -n "$SUPABASE_KEY_VAR" ]; then export VITE_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_KEY_VAR"; fi
+          npm run build

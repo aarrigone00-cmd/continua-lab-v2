@@ -1,6 +1,6 @@
 # Growth plan, 90 days (Dec 2026 – Feb 2027) — DRAFT v2 for approval
 
-Owner: Vittoria (Growth). Status: draft, updated to the user's decisions of 2026-12-03 (`docs/decisions/user-decisions-2026-12.md`) and Alessandro's research (`docs/design/audience-and-competitors.md`). No baseline exists yet, so there are **no numeric targets and no invented statistics**; targets are set once Meta insights are connected.
+Owner: Vittoria (Growth). Status: draft, updated to the user's decisions of 2026-12-03 (including the change to posting every other day) (`docs/decisions/user-decisions-2026-12.md`) and Alessandro's research (`docs/design/audience-and-competitors.md`). No baseline exists yet, so there are **no numeric targets and no invented statistics**; targets are set once Meta insights are connected.
 
 **The promise:** not a number, but a fast, honest learning loop. Every week we keep what works, drop what doesn't, and say so plainly.
 
@@ -31,7 +31,7 @@ Follower count is watched, not targeted. Likes are noise.
 
 | Priority | Channel | Cadence |
 |---|---|---|
-| 1 | **Instagram** | **3 feed posts/week (confirmed)**, mixing Reels and carousels; stories on posting days (reshares, close-up outtakes) |
+| 1 | **Instagram** | **A feed post every other day (confirmed): about 3–4 a week, alternating 4 and 3, about 15 a month**, mixing Reels and carousels; stories on posting days (reshares, close-up outtakes) |
 | 2 | **Facebook** | Same posts, cross-published; no extra production |
 | 3 | **Pinterest** (month 2, if you approve) | Repurposed pins from the week's posts (Sofia); suits homeowners' planning (Alessandro [6], Pinterest's own figure) |
 | Later | LinkedIn (trade), TikTok, YouTube Shorts | Not in these 90 days unless an experiment earns it |
@@ -50,7 +50,7 @@ Not in the launch: Miami vs Milan, Design Debates, Iconic Objects. Alessandro ra
 
 ## 4. The "content from existing assets" engine
 
-Goal: 3 posts a week **without a weekly shoot**. Every asset in the library carries its source and rights label (approved photography / manufacturer asset / AI-generated).
+Goal: a post every other day (3–4 a week) **without a weekly shoot**. Every asset in the library carries its source and rights label (approved photography / manufacturer asset / AI-generated).
 
 | Source | What we make from it | Rules |
 |---|---|---|
@@ -60,15 +60,18 @@ Goal: 3 posts a week **without a weekly shoot**. Every asset in the library carr
 | **AI-assisted work** | Layouts and type, mood-board compositions, captions and lesson scripts (facts checked by Gio), subtitles, Spanish drafts later | AI imagery only for atmosphere and mood boards, always labelled, never presented as a product |
 | **Motion from stills** | Reels made from photos with camera moves: slow push-in, pan, crop-to-crop cuts, parallax | Camera moves only on product photos. Generative AI motion never touches a product image (it would invent detail); allowed only on labelled atmosphere imagery |
 
-**Weekly template (3 posts):**
+**How the schedule works:** a rolling 2-day cycle (post day, rest day) shown on the calendar, so posting weekdays shift each week and weeks alternate 4 and 3 posts (e.g. Mon/Wed/Fri/Sun, then Tue/Thu/Sat); slots below fill in date order.
+
+**Weekly template (3 posts, plus slot 4 in 4-post weeks):**
 
 | Slot | Theme | Format | Made from |
 |---|---|---|---|
 | 1 (early week) | A: Material Confessions / NOTTURNO | **Reel** (10–25 s) | Monthly shoot clips, or motion from showroom stills |
 | 2 (midweek) | B: Pairings | **Carousel** (mood board / application / "how to pair") | Showroom photos + manufacturer assets within rights |
 | 3 (end of week) | Rotates: product showcase (A) → educational explainer (A or B) → NOTTURNO Reel (A) → Pairings Reel (B) | Alternates **Reel / carousel** | Whatever the library is richest in that week |
+| 4 (4-post weeks only) | Rotates: Pairings application (B) → material close-up (A) → educational explainer (A or B) → product showcase (A) | **Opposite format to slot 3** that week (single image only if a photo is strong enough) | Existing assets only: showroom photography, manufacturer assets within rights, leftover clips from the monthly shoot. No extra shoot |
 
-That gives roughly half Reels, half carousels per month, with a single image only when a photo is strong enough on its own. Matteo cuts each post into stories and (later) pins.
+Because slot 4 always takes the opposite format to slot 3, the mix stays roughly half Reels, half carousels per month (about 7–8 of each across ~15 posts), with a single image only when a photo is strong enough on its own. Matteo cuts each post into stories and (later) pins.
 
 **Top-up shoot: once a month, by phone.** Oliviero plans the shot list; one session in the showroom covers the month's Reel footage, one NOTTURNO night set, and any new arrivals. Session length to be confirmed by Oliviero once he sees the space. An extra shoot only when a new collection arrives or a Specified By project is cleared. Signal to shoot more: if experiment 1 shows phone footage clearly beats motion-from-stills.
 
@@ -84,7 +87,7 @@ Each runs 3–4 weeks, judged against the baseline average; posts tagged in the 
 
 - **Monday:** Marta's one-page report generated from the dashboard's Meta data: posts ranked by sends, saves and non-follower reach; inquiry DMs and link taps. Vittoria's keep / change / drop note on series and experiments.
 - **Tuesday:** brief to Gio's team; drafts built from the asset library.
-- **Thursday:** **next week's 3 posts land in your dashboard as one batch** (preview, caption, source/rights label, theme, experiment tag). You approve, reject or request revisions in one sitting. Any edit after approval goes back to you, enforced in the database.
+- **Thursday:** **next week's 3 or 4 posts (per the rolling cycle) land in your dashboard as one batch** (preview, caption, source/rights label, theme, experiment tag). You approve, reject or request revisions in one sitting. Any edit after approval goes back to you, enforced in the database.
 - **Friday:** approved posts scheduled for the following week. Nothing publishes without your approval.
 - **Daily:** Chiara's reply drafts and flagged leads wait in the same dashboard.
 - **Monthly:** set or adjust targets once baseline exists, close experiments, pick next month's three, and send Oliviero the next shoot list.
