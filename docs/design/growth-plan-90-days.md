@@ -1,113 +1,107 @@
-# Growth plan, 90 days (Dec 2026 – Feb 2027) — DRAFT for approval
+# Growth plan, 90 days (Dec 2026 – Feb 2027) — DRAFT v2 for approval
 
-Owner: Vittoria (Growth). Status: draft, not approved. No baseline numbers exist yet, so this plan contains **no numeric targets and no invented statistics**. Targets get set in week 1, once the baseline below is pulled.
+Owner: Vittoria (Growth). Status: draft, updated to the user's decisions of 2026-12-03 (`docs/decisions/user-decisions-2026-12.md`) and Alessandro's research (`docs/design/audience-and-competitors.md`). No baseline exists yet, so there are **no numeric targets and no invented statistics**; targets are set once Meta insights are connected.
 
 **The promise:** not a number, but a fast, honest learning loop. Every week we keep what works, drop what doesn't, and say so plainly.
 
 ---
 
-## 0. Baseline we need from you (week 1)
+## 0. Baseline: automatic via Meta
 
-From **Instagram** (Professional Dashboard → Insights) and **Facebook** (Meta Business Suite → Insights), for the **last 90 days**:
+Instagram and Facebook connect to the app through Meta (Achille is writing the connection guide). Once connected, the system pulls account and per-post insights into the dashboard; nobody uploads screenshots. Week 1 baseline = whatever history the connection returns, ideally the last 90 days: followers, reach split by followers / non-followers, per-post reach, saves, shares, comments, plays, profile visits, link taps, audience cities and active hours.
 
-1. Followers at start and end of the period, and follows/unfollows
-2. Reach, split into **followers vs non-followers**
-3. Per post: reach, saves, shares, comments, likes, plays (Reels), format and date
-4. Profile visits and **website / link-in-bio taps**
-5. DMs received (roughly how many) and how many were real project inquiries
-6. Consultation requests or inquiries that came *from social* (even a rough count from email/phone, if you know the source)
-7. Audience: top cities, age ranges, follower active hours
-
-If export is easiest, a screenshot of each Insights screen is fine; Marta will turn it into a table. Until Meta access is connected in the app, this is a manual step.
-
----
+- **To verify (Achille / Renzo, in current Meta docs):** which of these metrics the API exposes and how far back it reaches. If it can't reach 90 days, we start from what it returns and say so; no gap gets filled with guesses.
+- **Still needs a person:** inquiries that arrive by email, phone or walk-in, and which DMs are real project inquiries. Chiara tags DMs in the dashboard; you tell us roughly how inquiries arrive today (question 3).
 
 ## 1. North star and supporting KPIs
 
-**North star: qualified inquiries from social per month** — consultation requests and project inquiries (designers, architects, homeowners, developers, hospitality) that we can trace to Instagram/Facebook. This is the business result; everything else is a leading signal.
+**North star: qualified inquiries from social per month**: consultation requests and project inquiries we can trace to Instagram/Facebook.
 
 | KPI | Why it matters | 90-day target |
 |---|---|---|
-| Non-follower reach | Are new people finding us? | Set after baseline; goal: grow month over month |
-| Saves per post (and save rate) | The brand is "reference material" for designers | Set after baseline; goal: beat baseline average |
-| Shares / sends per post | Word of mouth inside the trade | Set after baseline; goal: beat baseline average |
-| Profile visits → link taps | Interest turning into intent | Set after baseline; goal: higher tap rate than baseline |
-| Inquiry DMs (tagged by Chiara) | The bridge to the north star | Set after baseline; goal: every one tracked to a post |
+| Non-follower reach | Are new people finding us? | Set after baseline; grow month over month |
+| **Sends/shares per reach** | Instagram's head names sends per reach as a top signal for reaching non-followers (Alessandro, sources [9][10]) | Set after baseline; beat baseline average |
+| Saves per reach | Designers keep us as reference material | Set after baseline; beat baseline average |
+| Profile visits → link taps | Interest turning into intent | Set after baseline; higher tap rate than baseline |
+| Inquiry DMs (tagged by Chiara) | Bridge to the north star | Every one traced to a post |
 
-Follower count is watched but **not** a target. Likes are noise.
+Follower count is watched, not targeted. Likes are noise.
 
----
+## 2. Channels and cadence
 
-## 2. Channels and cadence (realistic for a small team)
+| Priority | Channel | Cadence |
+|---|---|---|
+| 1 | **Instagram** | **3 feed posts/week (confirmed)**, mixing Reels and carousels; stories on posting days (reshares, close-up outtakes) |
+| 2 | **Facebook** | Same posts, cross-published; no extra production |
+| 3 | **Pinterest** (month 2, if you approve) | Repurposed pins from the week's posts (Sofia); suits homeowners' planning (Alessandro [6], Pinterest's own figure) |
+| Later | LinkedIn (trade), TikTok, YouTube Shorts | Not in these 90 days unless an experiment earns it |
 
-| Priority | Channel | Role | Cadence |
+## 3. Launch themes and series
+
+| Theme | Series | Decision | What it is | Serves |
+|---|---|---|---|---|
+| **A. Material & product discovery** | **Material Confessions** | **Keep: lead series of theme A.** Absorbs the "Material Close-Up" pillar and Alessandro's "explain the stuff" gap | A material "speaks": what it is, how it's made, how the finish changes it, what it's wrong for. Macro close-ups + one plain lesson. Facts only from verified maker info (Gio checks) | Architects (facts), designers (saves), homeowners (sends) |
+| A | **NOTTURNO** | **Merge into theme A** as a visual treatment, not a separate series | Real materials and products in the showroom after dark; slow, cinematic Reels, minimal text. Real photography only, filmed at the monthly shoot | Non-follower reach, shares |
+| **B. Architectural & design inspiration** | **Pairings** (new) | **Start now** | Material combinations, mood boards and applications: "these three surfaces in one bathroom", with the reasoning a designer would use. Built from existing assets | Designers and architects (saves); developers and hospitality (whole-interior thinking, Alessandro gap 4) |
+| B | **Specified By** | **Keep, parked until permissions exist.** Joins theme B as its "real project" format | A real designer/architect on why they chose a material for a real project. Needs consent and cleared photos | Trust, trade inquiries |
+| — | **Stills from an Unmade Film** | **Park for 90 days** | Fits neither launch theme, and leans on AI or new styled shoots. Revisit in month 3 as one experiment if themes A and B are working | — |
+
+Not in the launch: Miami vs Milan, Design Debates, Iconic Objects. Alessandro rates Miami vs Milan as the strongest white space, so it is first in line for month 3 (as one post a fortnight inside theme B) if you agree.
+
+## 4. The "content from existing assets" engine
+
+Goal: 3 posts a week **without a weekly shoot**. Every asset in the library carries its source and rights label (approved photography / manufacturer asset / AI-generated).
+
+| Source | What we make from it | Rules |
+|---|---|---|
+| **Showroom photography** (cleared, already owned) | Close-up crops, carousels, product showcases, Pairings boards, stories | Real products only ever appear in real photography |
+| **Manufacturer assets** (per brand profile) | Application shots for theme B, collection showcases, verified facts for Material Confessions | Only within each brand's written usage terms (credit line, no alteration if they forbid it, social use allowed). No terms on file = not used |
+| **Monthly phone shoot** | Vertical clips: hands on texture, raking light across edges, NOTTURNO night footage, new arrivals | Real footage; feeds Reels for the month |
+| **AI-assisted work** | Layouts and type, mood-board compositions, captions and lesson scripts (facts checked by Gio), subtitles, Spanish drafts later | AI imagery only for atmosphere and mood boards, always labelled, never presented as a product |
+| **Motion from stills** | Reels made from photos with camera moves: slow push-in, pan, crop-to-crop cuts, parallax | Camera moves only on product photos. Generative AI motion never touches a product image (it would invent detail); allowed only on labelled atmosphere imagery |
+
+**Weekly template (3 posts):**
+
+| Slot | Theme | Format | Made from |
 |---|---|---|---|
-| 1 | **Instagram** | Main stage: discovery and inquiries | **3 feed posts/week** (e.g. 2 Reels + 1 carousel) + stories on 4–5 days |
-| 2 | **Facebook** | Same posts, cross-published from the app | Mirror of Instagram, no extra production |
-| 3 | **Pinterest** (from month 2, if you approve) | Long-life search traffic for designers and homeowners | Repurposed pins from the week's posts (Sofia) |
-| Later | LinkedIn (trade), TikTok, YouTube Shorts | — | Not in these 90 days unless an experiment earns it |
+| 1 (early week) | A: Material Confessions / NOTTURNO | **Reel** (10–25 s) | Monthly shoot clips, or motion from showroom stills |
+| 2 (midweek) | B: Pairings | **Carousel** (mood board / application / "how to pair") | Showroom photos + manufacturer assets within rights |
+| 3 (end of week) | Rotates: product showcase (A) → educational explainer (A or B) → NOTTURNO Reel (A) → Pairings Reel (B) | Alternates **Reel / carousel** | Whatever the library is richest in that week |
 
-Rule: **fewer, better posts**. Three strong posts a week we can sustain beats daily posts we abandon in week 3. One shoot or idea feeds the whole week (Matteo repurposes).
+That gives roughly half Reels, half carousels per month, with a single image only when a photo is strong enough on its own. Matteo cuts each post into stories and (later) pins.
 
----
+**Top-up shoot: once a month, by phone.** Oliviero plans the shot list; one session in the showroom covers the month's Reel footage, one NOTTURNO night set, and any new arrivals. Session length to be confirmed by Oliviero once he sees the space. An extra shoot only when a new collection arrives or a Specified By project is cleared. Signal to shoot more: if experiment 1 shows phone footage clearly beats motion-from-stills.
 
-## 3. Content series (refined from v1)
+## 5. Three experiments for month 1
 
-Each series has a job. Mix target per month: ~60% Reels, ~30% carousels, ~10% single images; stories daily-ish.
+Each runs 3–4 weeks, judged against the baseline average; posts tagged in the calendar so we compare like with like.
 
-| Series | What it is | Job | Format |
-|---|---|---|---|
-| **NOTTURNO** | The showroom and materials after dark: low light, cinematic, slow camera on marble, porcelain, wallpaper. Real photography only. | Reach and brand aura (non-follower reach, shares) | Reels, 10–20 s, minimal text |
-| **Material Confessions** | A material "speaks": what it is, where it comes from, how it ages, what it is wrong for. Facts only from verified maker info (Gio checks). | Saves (reference for designers) | Carousels + short talking-material Reels |
-| **Specified By** | A real designer or architect on why they chose a material for a real project. Needs consent and real project photos (Luca/Carlo). | Trust and trade inquiries | Carousel + Reel; collab post with the designer |
-| **Stills from an Unmade Film** | Editorial scenes: cinema, fashion and interiors colliding (Miami vs Milan, iconic objects). Any AI imagery is labelled and never shown as a product. | Shares and identity; tests the edgy, fashion-editorial look | Single images / carousels, occasional Reel |
+1. **Reel source: motion-from-stills vs phone footage.** *Hypothesis:* filmed footage earns more watch time and non-follower reach; stills-motion is close enough for most weeks. *Read:* non-follower reach, sends per reach. *Decides how often we need to shoot.*
+2. **Carousel type: "reference card" vs "mood board" Pairings.** *Hypothesis:* the practical reference card (finish, where to use, what to pair) earns more saves; the mood board earns more sends. *Read:* saves and sends per reach.
+3. **Soft call to action vs none.** *Hypothesis:* a light invite ("DM us PAIRINGS for the material list") lifts inquiry DMs without hurting reach. *Read:* inquiry DMs and reach. Replies drafted by Chiara and sent by a person; no automated mass DMs.
 
-Plug-in point for **Alessandro** (`docs/design/audience-and-competitors.md`, pending): which audience segment each series serves best, and the white space competitors leave open. Series may be re-weighted once his findings land.
+## 6. Weekly rhythm (you approve in the central dashboard)
 
-Plug-in point for **Federico**: verified dates for Miami Art Week, holidays and early-2027 design moments, so timely posts don't rely on guesses.
+- **Monday:** Marta's one-page report generated from the dashboard's Meta data: posts ranked by sends, saves and non-follower reach; inquiry DMs and link taps. Vittoria's keep / change / drop note on series and experiments.
+- **Tuesday:** brief to Gio's team; drafts built from the asset library.
+- **Thursday:** **next week's 3 posts land in your dashboard as one batch** (preview, caption, source/rights label, theme, experiment tag). You approve, reject or request revisions in one sitting. Any edit after approval goes back to you, enforced in the database.
+- **Friday:** approved posts scheduled for the following week. Nothing publishes without your approval.
+- **Daily:** Chiara's reply drafts and flagged leads wait in the same dashboard.
+- **Monthly:** set or adjust targets once baseline exists, close experiments, pick next month's three, and send Oliviero the next shoot list.
 
----
+## 7. What the app must do first (for Renzo), ranked
 
-## 4. Three experiments for month 1 (December)
+1. **Approval dashboard + scheduled publishing** to Instagram and Facebook (Meta Graph API), with re-approval on edit enforced in the database.
+2. **Meta insights pull** into the dashboard (metrics and history depth verified in current Meta docs first).
+3. **Asset library with source and rights labels** (by brand, collection, material, product, project), so the engine can't use an asset outside its rights or show AI imagery as product.
+4. **Calendar tags:** theme, series, format, asset source, experiment arm.
+5. **Inquiry tracking:** UTM links for link-in-bio, plus a DM/inquiry log linked to the post that caused it.
 
-Each runs ~3–4 weeks, judged on the KPI named, against the baseline average.
+## 8. Decisions and questions for you (max 6)
 
-1. **Reels with no voiceover vs Reels with a short spoken/text "lesson".**
-   *Hypothesis:* the "lesson" version earns more saves; the mood-only version (NOTTURNO) earns more non-follower reach. *Read:* saves and non-follower reach per Reel.
-2. **Carousels: "material reference card" vs "story" carousel.**
-   *Hypothesis:* a clean, practical reference carousel (finish, where to use it, what to pair it with) earns more saves and shares from designers than a narrative one. *Read:* saves and shares per carousel.
-3. **A soft call to action vs none.**
-   *Hypothesis:* ending some posts with a light, non-salesy invite ("DM us 'SAMPLE' for the material list") increases inquiry DMs without hurting reach. *Read:* inquiry DMs and reach on posts with vs without. (Replies are drafted by Chiara and sent by a person, never automated mass DMs.)
-
----
-
-## 5. Weekly review rhythm
-
-- **Monday — Marta's report** (one page, plain language): last week's posts ranked by saves, shares and non-follower reach; inquiry DMs and link taps; anything surprising.
-- **Monday — Vittoria's call:** keep / change / drop for each series and experiment, and next week's three posts. Sent to you as a short note.
-- **Tuesday — Creative brief** to Gio's team for the week's content.
-- **Daily (first hour after each post):** Chiara drafts replies to comments/DMs for your approval and flags leads.
-- **End of each month:** set or adjust targets, close experiments, pick next month's three experiments.
-
----
-
-## 6. What the app must do first (for Renzo), ranked
-
-1. **Approval-gated scheduling and publishing to Instagram + Facebook** (Meta Graph API): draft → your approval → scheduled post; any edit after approval goes back to approval, enforced in the database. Without this, nothing else runs.
-2. **Insights pull and weekly dashboard:** automatically fetch per-post and account insights (reach split by followers/non-followers, saves, shares, profile visits, link taps) into Supabase, so Marta's report and the baseline aren't manual. *Exact metrics available must be verified in current Meta docs.*
-3. **Content calendar with series and experiment tags:** every post tagged with series, format and experiment arm, so we can compare like with like.
-4. **Inquiry tracking:** tracked links (UTMs) for link-in-bio, plus a simple way to log an inquiry DM or consultation request and link it to the post that caused it. This is how we measure the north star.
-5. **Comment/DM reply drafts with lead flagging:** Chiara's drafts in the brand voice, approved and sent by a person, with leads flagged into the inquiry log. (No auto-sending.)
-
-Later: Pinterest publishing, repurposing helper, Taste Learner, Spanish versions.
-
----
-
-## 7. Decisions and questions for you (max 6)
-
-1. **Baseline:** can you pull the last-90-days Instagram and Facebook insights listed in section 0 this week (screenshots are fine), or give us access so Marta can?
-2. **Cadence:** do you approve **3 Instagram posts a week** (mirrored to Facebook) plus stories as the realistic rhythm? Who will film/photograph weekly?
-3. **Inquiries today:** how do consultation requests currently arrive (DM, email, phone, website form), and can you tell us which came from social?
-4. **Brand facts:** can you confirm the provisional address, website, contact email and current brand partners, so Material Confessions and Specified By can name them?
-5. **Specified By:** are there 2–3 designers or architects with real, publishable projects who would agree to be featured (with their consent and photos)?
-6. **Pinterest in month 2:** yes or no? (No cost beyond time; there is no paid boosting in this plan, and any ad spend would come to you first.)
+1. **Series mapping:** approve Material Confessions + NOTTURNO (theme A), Pairings + Specified By (theme B), Stills from an Unmade Film parked? (yes / change)
+2. **Photography:** is there a folder of cleared showroom photography we may use now? (yes + where / no)
+3. **Inquiries today:** how do consultation requests arrive (DM, email, phone, form), and can you tell which came from social?
+4. **Manufacturer rights:** for each confirmed brand, do we have written terms allowing their images on our social? (Needed before theme B can use them.)
+5. **Specified By:** 2–3 designers or architects with real projects who might agree to be featured?
+6. **Pinterest in month 2:** yes or no? (No cost beyond time; no paid boosting in this plan; any ad spend comes to you first.)
