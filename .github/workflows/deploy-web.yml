@@ -1,0 +1,102 @@
+# Production web deploy (Cloudflare Workers static assets).
+# Runs only for main. After the checks pass, the deploy job waits on the
+# GitHub environment "production", which requires the user's manual approval
+# (Actions run page -> "Review deployments" -> Approve). Nothing reaches the
+# live site without that click.
+#
+# Skips cleanly (no failure) until the user has set it up:
+# - repository variable CLOUDFLARE_ACCOUNT_ID unset -> deploy job skipped (no approval asked)
+# - secret CLOUDFLARE_API_TOKEN missing in "production" -> steps skipped
+# Setup: docs/design/m0-setup-guide.md. Owner: Marco (devops-engineer).
+name: Deploy web (production)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: deploy-web-production
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy to production (needs approval)
+    needs: checks
+    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      WRANGLER_VERSION: "4.170.0"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Check that Cloudflare credentials are configured
+        id: gate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice title=Production deploy skipped::CLOUDFLARE_API_TOKEN is not set in the 'production' environment. See docs/design/m0-setup-guide.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out code
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.gate.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          SUPABASE_URL_VAR: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_KEY_VAR: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL_VAR" ]; then export VITE_SUPABASE_URL="$SUPABASE_URL_VAR"; fi
+          if [ -n "$SUPABASE_KEY_VAR" ]; then export VITE_SUPABASE_PUBLISHABLE_KEY="$SUPABASE_KEY_VAR"; fi
+          npm run build
+
+      - name: Deploy to Cloudflare
+        id: deploy
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ github.sha }}
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy \
+            --message "Production deploy of main at ${SHA}" 2>&1 | tee wrangler-output.txt
+          url=$(grep -oE "https://continua-lab-v2\.[a-z0-9-]+\.workers\.dev" wrangler-output.txt | head -n1 || true)
+          echo "url=${url}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Production deployed"
+            if [ -n "$url" ]; then echo "Live: ${url}"; else echo "See the log above for the live link."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
