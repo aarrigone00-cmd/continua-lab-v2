@@ -15,7 +15,7 @@ Vittoria ranks **publishing** and **insights** first; Renzo builds library → c
 Recommendation: keep M0 (foundation + v1 backup) first, then add a small **read-only Meta connection + baseline insights pull** right after M0, so we have real numbers before setting targets. Then M1 library → M2 creation + Critic → M3 approval inbox → M4 scheduling/publishing → M5 full insights dashboard. Publishing never comes before approval.
 
 ## Open items found during the round
-- Supabase org shows **"Exceeding usage limits"** (user screenshot, 2026-12-03); cause unknown — need the Usage page. Paolo to read it.
+- Supabase org over free quota on **egress** (data sent out): 9.539 / 5 GB (191%) for 6 Nov–6 Dec 2026. Grace period ends **25 Dec 2026**; after that requests may be blocked. Cause not yet diagnosed.
 - v1 project shows **no backups** — one-time read-only backup in M0 (storage location: Bruno).
 - Session network blocks lacasacontinua.net, supabase.com, developers.facebook.com and some press sites; facts from those were seen only via search and stay provisional. Conflicting doc figures (IG daily publish cap 50 vs 100; Edge Function CPU limit) must be re-checked on the live pages.
 
